@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Chat Call Recorder</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      width: 300px; 
+      padding: 0;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    .container {
+      padding: 15px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    h2 { 
+      margin: 0 0 5px 0;
+      font-size: 18px; 
+    }
+    .subtitle {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-bottom: 10px;
+    }
+    
+    .permission-section {
+      background: rgba(255,255,255,0.15);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0;
+      text-align: center;
+    }
+    .permission-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #4CAF50;
+    }
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+    
+    .status-section {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.1);
+      text-align: center;
+    }
+    #status {
+      font-size: 12px;
+      min-height: 16px;
+    }
+    
+    .info-section {
+      font-size: 10px;
+      text-align: center;
+      margin-top: 10px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>📞 Chat Call Recorder</h2>
+      <div class="subtitle">Auto-record Google Chat video calls</div>
+    </div>
+
+    <div class="permission-section">
+      <div style="font-weight: bold; margin-bottom: 8px;">Auto Recording</div>
+      <div class="permission-toggle">
+        <label class="toggle-switch">
+          <input type="checkbox" id="autoRecordToggle">
+          <span class="slider"></span>
+        </label>
+        <span id="toggleLabel" style="font-weight: bold;">OFF</span>
+      </div>
+      <div id="permissionText" style="font-size: 11px; margin-top: 5px;">
+        Automatically record video calls
+      </div>
+    </div>
+    
+    <div class="status-section">
+      <div id="status">Checking call status...</div>
+    </div>
+    
+    <div class="info-section">
+      • Detects Chat video calls automatically<br>
+      • Starts recording 3 seconds after join<br>
+      • Stops when call ends
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

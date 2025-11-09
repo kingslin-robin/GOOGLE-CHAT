@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Chat Call Recorder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+      background: #f5f5f5;
+    }
+    #status {
+      font-size: 16px;
+      margin: 20px 0;
+      padding: 15px;
+      border-radius: 8px;
+      background: #e8f5e8;
+      border: 2px solid #4caf50;
+      font-weight: bold;
+    }
+    #timer {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 20px 0;
+      color: #333;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .auto-indicator {
+      font-size: 14px;
+      margin: 10px 0;
+      padding: 8px 15px;
+      border-radius: 20px;
+      display: inline-block;
+      font-weight: bold;
+    }
+    .auto-on {
+      background: #4caf50;
+      color: white;
+    }
+    .auto-off {
+      background: #757575;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h2>📞 Chat Call Recorder</h2>
+  <div id="timer">00:00</div>
+  <div id="autoIndicator" class="auto-indicator auto-on">Auto Recording</div>
+  <div id="status">Starting recording...</div>
+  
+  <script src="recorder.js"></script>
+</body>
+</html>
